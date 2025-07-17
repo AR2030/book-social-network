@@ -31,3 +31,8 @@ spring:
         timeout: 3000
         writetimeout: 5000
 
+  application:
+    security:
+      jwt:
+        secret-key: 6ECDFED4F77C36B58B9523E9ABC96
+        expiration: 3600
