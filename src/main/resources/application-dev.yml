@@ -34,11 +34,13 @@ spring:
 logging:
   level:
     io.github.AR2030.book_network.email.EmailService: DEBUG
+    io.github.AR2030.book_network.auth.AuthController: DEBUG
+
 
 application:
   security:
     jwt:
-      secret-key: 6ECDFED4F77C36B58B9523E9ABC96
+      secret-key: w4vT9s8K1q2R7b6M0pQ3wX5yZ8nV1uC0rL+eF2hJ9K0=
       expiration: 3600
   mailing:
     fronted:
