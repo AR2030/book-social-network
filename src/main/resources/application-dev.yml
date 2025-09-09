@@ -7,44 +7,35 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show_sql: false
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
-    database: POSTGRESQL
+    database: postgresql
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-
   mail:
     host: localhost
     port: 1025
-    username: username
-    password: password
-
+    username: ali
+    password: ali
     properties:
       mail:
         smtp:
-           trust: "*"
-        auth: false
+          trust: "*"
+        auth: true
         starttls:
-          enable: false
+          enabled: true
         connectiontimeout: 5000
         timeout: 3000
         writetimeout: 5000
-
-logging:
-  level:
-    io.github.AR2030.book_network.email.EmailService: DEBUG
-    io.github.AR2030.book_network.auth.AuthController: DEBUG
-
-
-application:
   security:
-    jwt:
-      secret-key: w4vT9s8K1q2R7b6M0pQ3wX5yZ8nV1uC0rL+eF2hJ9K0=
-      expiration: 3600
-  mailing:
-    fronted:
-      activation-url: http://localhost:4200/activate-account
-
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: "http://localhost:9090/realms/book-social-network"
+application:
+  file:
+    uploads:
+      photos-output-path: ./uploads
 server:
   port: 8088
