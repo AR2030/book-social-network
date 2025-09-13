@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 public class BookMapper {
     public Book toBook(BookRequest request) {
         return Book.builder()
-                .id(request.id())
+                .id(null)
                 .title(request.title())
                 .isbn(request.isbn())
                 .authorName(request.authorName())
@@ -28,7 +28,7 @@ public class BookMapper {
                 .rate(book.getRate())
                 .archived(book.isArchived())
                 .shareable(book.isShareable())
-                .owner(book.getOwner().fullName())
+                //.owner(book.getOwner().fullName())
                 .cover(FileUtils.readFileFromLocation(book.getBookCover()))
                 .build();
     }

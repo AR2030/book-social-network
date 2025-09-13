@@ -3,7 +3,7 @@ package io.github.AR2030.book_network.book;
 import jakarta.validation.constraints.NotBlank;
 
 public record BookRequest(
-        Integer id,
+        //Integer id,
         @NotBlank(message = "100")
         String title,
         @NotBlank(message = "101")

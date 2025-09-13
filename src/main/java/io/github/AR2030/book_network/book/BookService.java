@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import io.github.AR2030.book_network.user.User;
+import io.github.AR2030.book_network.user.UserRepository;
 
 import java.util.List;
 import java.util.Objects;
@@ -34,12 +35,15 @@ public class BookService {
     private final BookMapper bookMapper;
     private final BookTransactionHistoryRepository transactionHistoryRepository;
     private final FileStorageService fileStorageService;
+    private final UserRepository userRepository;
 
     public Integer save(BookRequest request, Authentication connectedUser) {
         // User user = ((User) connectedUser.getPrincipal());
         Book book = bookMapper.toBook(request);
         // book.setOwner(user);
         return bookRepository.save(book).getId();
+
+
     }
 
     public BookResponse findById(Integer bookId) {
@@ -128,8 +132,11 @@ public class BookService {
             throw new OperationNotPermittedException("The requested book is already borrowed");
         }
 
+        User user = userRepository.findByEmail(connectedUser.getName())
+                .orElseThrow(() -> new EntityNotFoundException("No user found with email:: " + connectedUser.getName()));
+
         BookTransactionHistory bookTransactionHistory = BookTransactionHistory.builder()
-                .userId(connectedUser.getName())
+                .user(user)
                 .book(book)
                 .returned(false)
                 .returnApproved(false)

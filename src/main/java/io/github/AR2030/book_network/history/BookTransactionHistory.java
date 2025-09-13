@@ -2,7 +2,7 @@ package io.github.AR2030.book_network.history;
 
 import io.github.AR2030.book_network.book.Book;
 import io.github.AR2030.book_network.common.BaseEntity;
-import jakarta.persistence.Column;
+import io.github.AR2030.book_network.user.User;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -20,9 +20,10 @@ import lombok.experimental.SuperBuilder;
 @Entity
 public class BookTransactionHistory extends BaseEntity {
 
-    // @ManyToOne
-    @Column(name = "user_id")
-    private String userId;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @ManyToOne
     @JoinColumn(name = "book_id")
     private Book book;

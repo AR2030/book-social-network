@@ -52,9 +52,4 @@ public class Book extends BaseEntity {
         // Return 4.0 if roundedRate is less than 4.5, otherwise return 4.5
         return roundedRate;
     }
-
-    @Transient
-    public User getOwner() {
-        return owner;
-    }
 }

@@ -1,5 +1,6 @@
 package io.github.AR2030.book_network.handler;
 
+import io.github.AR2030.book_network.Exception.ActivationTokenException;
 import io.github.AR2030.book_network.Exception.OperationNotPermittedException;
 import jakarta.mail.MessagingException;
 import org.springframework.http.ResponseEntity;

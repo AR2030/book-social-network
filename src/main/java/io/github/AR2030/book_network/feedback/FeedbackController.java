@@ -2,6 +2,7 @@ package io.github.AR2030.book_network.feedback;
 
 import io.github.AR2030.book_network.common.PageResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,7 @@ public class FeedbackController {
     @PostMapping
     public ResponseEntity<Integer> saveFeedback(
             @Valid @RequestBody FeedbackRequest request,
-            Authentication connectedUser
+            @Parameter(hidden = true) Authentication connectedUser
     ) {
         return ResponseEntity.ok(service.save(request, connectedUser));
     }
@@ -35,7 +36,7 @@ public class FeedbackController {
             @PathVariable("book-id") Integer bookId,
             @RequestParam(name = "page", defaultValue = "0", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size,
-            Authentication connectedUser
+            @Parameter(hidden = true) Authentication connectedUser
     ) {
         return ResponseEntity.ok(service.findAllFeedbacksByBook(bookId, page, size, connectedUser));
     }

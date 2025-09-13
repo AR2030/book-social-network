@@ -28,14 +28,18 @@ spring:
         connectiontimeout: 5000
         timeout: 3000
         writetimeout: 5000
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: "http://localhost:9090/realms/book-social-network"
 application:
   file:
     uploads:
       photos-output-path: ./uploads
+  security:
+    jwt:
+      # Token expiration in milliseconds (24 hours)
+      expiration: 86400000
+      # Base64-encoded secret key for signing JWTs (HS256+). Use a different value in production.
+      secret-key: sD9r0Vx3R2lVZpHq2Yh5N7c8Q1w4E6t9J0LmBnCfDhEkFgHiJkLmNoPqRsTuVw==
+  mailing:
+    frontend:
+      activation-url: "http://localhost:4200/activate-account"
 server:
   port: 8088

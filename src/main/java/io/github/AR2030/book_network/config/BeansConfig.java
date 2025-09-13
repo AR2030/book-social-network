@@ -33,8 +33,8 @@ public class BeansConfig {
         return config.getAuthenticationManager();
     }
 
-    @Bean
-    public AuditorAware<Integer> cc(){
+    @Bean(name = "auditorAware")
+    public AuditorAware<String> cc(){
         return new ApplicationAuditAware();
     }
 

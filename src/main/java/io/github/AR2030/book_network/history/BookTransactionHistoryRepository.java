@@ -13,7 +13,7 @@ public interface BookTransactionHistoryRepository extends JpaRepository<BookTran
             SELECT
             (COUNT (*) > 0) AS isBorrowed
             FROM BookTransactionHistory bookTransactionHistory
-            WHERE bookTransactionHistory.userId = :userId
+            WHERE bookTransactionHistory.user.email = :userId
             AND bookTransactionHistory.book.id = :bookId
             AND bookTransactionHistory.returnApproved = false
             """)
@@ -31,7 +31,7 @@ public interface BookTransactionHistoryRepository extends JpaRepository<BookTran
     @Query("""
             SELECT transaction
             FROM BookTransactionHistory  transaction
-            WHERE transaction.userId = :userId
+            WHERE transaction.user.email = :userId
             AND transaction.book.id = :bookId
             AND transaction.returned = false
             AND transaction.returnApproved = false
@@ -51,7 +51,7 @@ public interface BookTransactionHistoryRepository extends JpaRepository<BookTran
     @Query("""
             SELECT history
             FROM BookTransactionHistory history
-            WHERE history.userId = :userId
+            WHERE history.user.email = :userId
             """)
     Page<BookTransactionHistory> findAllBorrowedBooks(Pageable pageable, String  userId);
     @Query("""
