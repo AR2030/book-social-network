@@ -1,28 +1,25 @@
 package io.github.AR2030.book_network.role;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.github.AR2030.book_network.common.BaseEntity;
 import io.github.AR2030.book_network.user.User;
 import jakarta.persistence.*;
-import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Getter
 @Setter
-@Builder
+@SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@EntityListeners(AuditingEntityListener.class)
-public class Role {
+public class Role extends BaseEntity {
 
-    @Id
-    @GeneratedValue
-    private Integer id;
     @Column(unique = true)
     private String name;
 
@@ -30,10 +27,5 @@ public class Role {
     @JsonIgnore
     private List<User> users;
 
-    @CreatedDate
-    @Column(nullable = false, updatable = false)
-    private LocalDate createdDate;
-    @LastModifiedDate
-    @Column(insertable = false)
-    private LocalDate lastModifiedDate;
+
 }

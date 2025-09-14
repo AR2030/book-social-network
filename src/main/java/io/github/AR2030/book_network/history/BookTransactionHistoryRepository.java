@@ -16,8 +16,7 @@ public interface BookTransactionHistoryRepository extends JpaRepository<BookTran
             FROM BookTransactionHistory bookTransactionHistory
             WHERE bookTransactionHistory.user.email = :userId
             AND bookTransactionHistory.book.id = :bookId
-            AND bookTransactionHistory.status IN (io.github.AR2030.book_network.book.LoanStatus.BORROWED,
-                                                  io.github.AR2030.book_network.book.LoanStatus.RETURN_REQUESTED)
+            AND bookTransactionHistory.status IN (io.github.AR2030.book_network.book.LoanStatus.BORROWED)
             """)
     boolean isAlreadyBorrowedByUser(@Param("bookId") Integer bookId, @Param("userId") String userId);
 
@@ -26,8 +25,7 @@ public interface BookTransactionHistoryRepository extends JpaRepository<BookTran
             (COUNT (*) > 0) AS isBorrowed
             FROM BookTransactionHistory bookTransactionHistory
             WHERE bookTransactionHistory.book.id = :bookId
-            AND bookTransactionHistory.status IN (io.github.AR2030.book_network.book.LoanStatus.BORROWED,
-                                                  io.github.AR2030.book_network.book.LoanStatus.RETURN_REQUESTED)
+            AND bookTransactionHistory.status IN (io.github.AR2030.book_network.book.LoanStatus.BORROWED)
             """)
     boolean isAlreadyBorrowed(@Param("bookId") Integer bookId);
 

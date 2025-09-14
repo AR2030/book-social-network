@@ -28,19 +28,6 @@ public class BookTransactionHistory extends BaseEntity {
     private Book book;
 
     @Enumerated(EnumType.STRING)
-    private LoanStatus status; // Lifecycle state of the loan
+    private LoanStatus status;
 
-    @PrePersist
-    public void prePersist() {
-        if (status == null) {
-            status = LoanStatus.BORROWED;
-        }
-    }
-
-    @PostLoad
-    public void postLoad() {
-        if (status == null) {
-            status = LoanStatus.BORROWED; // backward compatibility for pre-migration rows
-        }
-    }
 }

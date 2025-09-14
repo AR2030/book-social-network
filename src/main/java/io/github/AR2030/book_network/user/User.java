@@ -1,13 +1,12 @@
 package io.github.AR2030.book_network.user;
 
 import io.github.AR2030.book_network.book.Book;
+import io.github.AR2030.book_network.common.BaseEntity;
 import io.github.AR2030.book_network.history.BookTransactionHistory;
 import io.github.AR2030.book_network.role.Role;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,17 +19,14 @@ import java.util.stream.Collectors;
 
 @Getter
 @Setter
-@Builder
+@SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "_user")
-@EntityListeners(AuditingEntityListener.class)
-public class User implements UserDetails, Principal
-{
-    @Id
-    @GeneratedValue
-    private Integer id;
+public class User extends BaseEntity implements UserDetails, Principal {
+    // id and audit fields now inherited from BaseEntity
     private String firstname;
     private String lastname;
     private LocalDate dateOfBirth;
@@ -50,12 +46,6 @@ public class User implements UserDetails, Principal
     @OneToMany(mappedBy = "user")
     private List<BookTransactionHistory> histories;
 
-    @CreatedDate
-    @Column(nullable = false, updatable = false)
-    private LocalDate createdDate;
-    @LastModifiedDate
-    @Column(insertable = false)
-    private LocalDate lastModifiedDate;
     @Override
     public String getName() {
         return email;
@@ -80,7 +70,7 @@ public class User implements UserDetails, Principal
 
     @Override
     public boolean isAccountNonExpired() {
-        return UserDetails.super.isAccountNonExpired();
+        return true; // no account expiration logic yet
     }
 
     @Override
@@ -90,7 +80,7 @@ public class User implements UserDetails, Principal
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return UserDetails.super.isCredentialsNonExpired();
+        return true; // no credential expiration logic yet
     }
 
     @Override
@@ -101,5 +91,4 @@ public class User implements UserDetails, Principal
     public String fullName() {
         return firstname + " " + lastname;
     }
-
 }
