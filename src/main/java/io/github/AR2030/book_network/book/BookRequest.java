@@ -3,14 +3,14 @@ package io.github.AR2030.book_network.book;
 import jakarta.validation.constraints.NotBlank;
 
 public record BookRequest(
-        //Integer id,
-        @NotBlank(message = "100")
+
+        @NotBlank(message = "title is blank")
         String title,
-        @NotBlank(message = "101")
+        @NotBlank(message = "authorName is blank")
         String authorName,
-        @NotBlank(message = "102")
+        @NotBlank(message = "isbn is blank")
         String isbn,
-        @NotBlank(message = "103")
+        @NotBlank(message = "synopsis is blank")
         String synopsis,
         boolean shareable
 ) {

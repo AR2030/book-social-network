@@ -17,7 +17,7 @@ public class BorrowedBookResponse {
     private String title;
     private String authorName;
     private String isbn;
-    private double rate;
-    private boolean returned;
-    private boolean returnApproved;
+    // Nullable: null means no feedback yet
+    private Double averageRate;
+    private LoanStatus status;
 }

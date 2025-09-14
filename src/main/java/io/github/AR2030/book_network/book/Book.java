@@ -35,21 +35,21 @@ public class Book extends BaseEntity {
 
     @OneToMany(mappedBy = "book")
     private List<Feedback> feedbacks;
+
     @OneToMany(mappedBy = "book")
     private List<BookTransactionHistory> histories;
 
     @Transient
-    public double getRate() {
+    public double getAverageRate() {
         if (feedbacks == null || feedbacks.isEmpty()) {
             return 0.0;
         }
-        var rate = this.feedbacks.stream()
+        var averageRating = this.feedbacks.stream()
                 .mapToDouble(Feedback::getNote)
                 .average()
                 .orElse(0.0);
-        double roundedRate = Math.round(rate * 10.0) / 10.0;
+        double roundedAverageRating = Math.round(averageRating * 10.0) / 10.0;
 
-        // Return 4.0 if roundedRate is less than 4.5, otherwise return 4.5
-        return roundedRate;
+        return roundedAverageRating;
     }
 }
