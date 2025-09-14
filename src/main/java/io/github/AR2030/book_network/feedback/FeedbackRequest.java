@@ -8,13 +8,13 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record FeedbackRequest(
-        @Positive(message = "200")
-        @Min(value = 0, message = "201")
-        @Max(value = 5, message = "202")
+        @NotNull(message = "note is required")
+        @Min(value = 0, message = "note must be >= 0")
+        @Max(value = 5, message = "note must be <= 5")
         Double note,
-        @NotBlank(message = "203")
+        @NotBlank(message = "comment must not be blank")
         String comment,
-        @NotNull(message = "204")
+        @NotNull(message = "bookId is required")
         Integer bookId
 ) {
 }

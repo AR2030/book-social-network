@@ -33,7 +33,6 @@ public class EmailService {
             String activationCode,
             String subject
     ) throws MessagingException {
-        // Use the enum's configured template name (e.g. "activate_account")
         String templateName = (emailTemplate == null) ? "confirm-email" : emailTemplate.getName();
         // Wrap send logic to log errors from async execution (async exceptions are otherwise hard to see)
         try {
@@ -51,7 +50,7 @@ public class EmailService {
             Context context = new Context();
             context.setVariables(properties);
 
-            helper.setFrom("contact@aliboucoding.com");
+            helper.setFrom("contact@gmail.com");
             helper.setTo(to);
             helper.setSubject(subject);
 

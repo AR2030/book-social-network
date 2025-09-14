@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Optional;
+
 public interface FeedBackRepository extends JpaRepository<Feedback, Integer> {
     @Query("""
             SELECT feedback
@@ -13,4 +15,6 @@ public interface FeedBackRepository extends JpaRepository<Feedback, Integer> {
             WHERE feedback.book.id = :bookId
 """)
     Page<Feedback> findAllByBookId(@Param("bookId") Integer bookId, Pageable pageable);
+
+    Optional<Feedback> findByBook_IdAndCreatedBy(Integer id, String createdBy);
 }
